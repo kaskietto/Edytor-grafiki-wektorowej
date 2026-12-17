@@ -1,0 +1,27 @@
+# Pliki tymczasowe i skompilowane Pythona
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Wirtualne środowiska (venv)
+venv/
+.venv/
+env/
+ENV/
+
+# Ustawienia edytorów (VS Code, PyCharm)
+.vscode/
+.idea/
+
+# Pliki systemowe (Windows / macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pliki testowe / logi / cache
+.pytest_cache/
+*.log
+
+# Opcjonalnie: jeśli będziesz testowo zapisywać projekty w folderze roboczym
+# exports/
+# *.svg

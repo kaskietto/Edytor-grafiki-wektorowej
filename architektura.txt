@@ -1,0 +1,37 @@
+vector_editor/
+├── main.py
+├── core/
+│   ├── document.py        # Zarządzanie obiektami i warstwami
+│   ├── event_bus.py       # System komunikacji między modułami
+│   ├── camera.py          # Zoom, przesuwanie płótna (Pan) i przeliczanie współrzędnych
+│   └── grid.py            # Siatka i przyciąganie do siatki (Snapping)
+├── commands/              # System Undo / Redo (Wzorzec Polecenia)
+│   ├── base_command.py
+│   ├── history.py         # Stosy Undo i Redo
+│   └── shape_commands.py  # Add, Delete, Move, Resize, ChangeStyle, Group
+├── shapes/                # Rozbudowana hierarchia figur
+│   ├── base_shape.py
+│   ├── primitives.py      # Rectangle, Ellipse, Line, Polygon
+│   ├── path.py            # Krzywe Beziera / rysowanie odręczne
+│   ├── text.py            # Obiekty tekstowe
+│   ├── group.py           # Grupowanie obiektów (Wzorzec Kompozyt)
+│   └── factory.py         # Fabryka tworząca figury z pliku JSON
+├── tools/                 # Narzędzia myszy (Maszyna stanów)
+│   ├── base_tool.py
+│   ├── select_tool.py     # Zaznaczanie, multi-select (ramka), uchwyty (Handles)
+│   ├── draw_tools.py      # Narzędzia do figur
+│   └── pan_tool.py        # Przesuwanie widoku (np. środkowy przycisk myszy)
+├── ui/                    # Rozbudowany interfejs
+│   ├── main_window.py     # Główne okno spinające panele
+│   ├── canvas_view.py     # Widżet płótna + obsługa zdarzeń
+│   ├── toolbar.py         # Pasek narzędzi
+│   ├── properties_panel.py# Prawy panel: X, Y, W, H, kolory, grubość linii
+│   ├── layers_panel.py    # Drzewo warstw (widoczność, kolejność, blokowanie)
+│   ├── menu_bar.py        # Górne menu (Plik, Edycja, Widok, Obiekt)
+│   └── status_bar.py      # Dolny pasek (pozycja kursora, aktualny zoom)
+└── io_manager/
+    ├── json_handler.py    # Zapis/odczyt projektu
+    └── svg_exporter.py    # Eksport do prawdziwego formatu .svg
+
+
+zostało to stworzone przez geminiego na podstawie tego będzie pisał
