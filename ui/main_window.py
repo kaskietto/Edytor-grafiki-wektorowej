@@ -4,6 +4,7 @@ from ui.canvas_view import CanvasView
 from core.document import Document
 from tools.draw_tools import TwoPointShapeTool
 from shapes.primitives import RectangleShape, LineShape
+from tools.select_tool import SelectionTool
 
 class VectorEditor:
     def __init__(self, root):
@@ -25,7 +26,7 @@ class VectorEditor:
         self.tools = {
             "rectangle": TwoPointShapeTool(self.canvas_view, self.document, RectangleShape),
             "line": TwoPointShapeTool(self.canvas_view, self.document, LineShape),
-            "selection": None,  # Do zrobienia w kolejnym kroku
+            "selection": SelectionTool(self.canvas_view, self.document),
         }
 
         # Domyślne narzędzie na start
