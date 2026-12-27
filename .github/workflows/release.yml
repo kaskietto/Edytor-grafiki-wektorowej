@@ -1,0 +1,32 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod repozytorium
+        uses: actions/checkout@v4
+
+      - name: Skonfiguruj Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Zainstaluj pytest i uruchom testy
+        run: |
+          pip install pytest
+          pytest -v
+
+      - name: Utwórz GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
