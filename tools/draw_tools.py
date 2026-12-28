@@ -19,7 +19,7 @@ class TwoPointShapeTool(BaseTool):
 
         # Używamy samej figury do narysowania szarego podglądu
         preview_shape = self.shape_class(
-            (self.start_x, self.start_y), (event.x, event.y),
+            [(self.start_x, self.start_y), (event.x, event.y)],
             stroke_color="gray"
         )
         self.preview_id = preview_shape.draw(self.canvas)

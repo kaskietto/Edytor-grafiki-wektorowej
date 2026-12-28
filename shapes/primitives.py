@@ -24,7 +24,7 @@ class RectangleShape(Shape):
 
 class LineShape(Shape):
     def draw(self, canvas):
-        (x1, y1), (x2, y2) = self.points
+        [(x1, y1), (x2, y2)] = self.points
         self.canvas_id = canvas.create_line(
             x1, y1, x2, y2,
             fill=self.stroke_color,
@@ -35,7 +35,7 @@ class LineShape(Shape):
 
 class EllipseShape(Shape):
     def draw(self, canvas):
-        (x1, y1), (x2, y2) = self.points
+        [(x1, y1), (x2, y2)] = self.points
         self.canvas_id = canvas.create_oval(
             x1, y1, x2, y2,
             outline=self.stroke_color,

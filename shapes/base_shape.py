@@ -2,7 +2,8 @@ from abc import ABC, abstractmethod
 import uuid
 
 class Shape(ABC):
-    def __init__(self, stroke_color="black", fill_color="", stroke_width=2, points=None):
+    #tylko tak dla zapmiatania z pomoca ai to znalazlem 
+    def __init__(self, points=None, stroke_color="black", fill_color="", stroke_width=2, ):
         self.id = str(uuid.uuid4())   # Unikalny identyfikator naszego obiektu
         self.canvas_id = None         # ID, które nada Tkinter po narysowaniu
         self.stroke_color = stroke_color
