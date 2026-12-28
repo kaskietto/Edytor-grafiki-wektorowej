@@ -29,6 +29,6 @@ class TwoPointShapeTool(BaseTool):
             self.canvas.delete(self.preview_id)
             self.preview_id = None
 
-        shape = self.shape_class((self.start_x, self.start_y), (event.x, event.y))
+        shape = self.shape_class([(self.start_x, self.start_y), (event.x, event.y)])
         shape.draw(self.canvas)
         self.document.add_shape(shape)
